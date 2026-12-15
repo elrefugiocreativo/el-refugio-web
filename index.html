@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6efe2">
+<meta name="description" content="Explora la comunidad, las clases, el podcast y los eventos de El Refugio.">
+<title>El Refugio</title>
+<link rel="preload" href="puerta.webp" as="image">
+<link rel="icon" href="casita.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500&amp;display=swap">
+<style>
+@font-face {
+  font-family:"Refugio Rounded";
+  src:local("Arial Rounded MT Bold"), local("ArialRoundedMTBold");
+  font-weight:400;
+  font-style:normal;
+}
+:root { --rounded:"Refugio Rounded","Arial Rounded MT Bold",ui-rounded,sans-serif; color-scheme:light; --paper:#f6efe2; --ink:#29241e; --line:#8e7d67; --shade:#e3d8c3 }
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--paper); font:1rem/1.5 system-ui,sans-serif }
+a { color:inherit }
+.stage { min-height:100svh; display:grid; justify-items:center; align-content:start; padding:3rem 1.5rem max(1.5rem,env(safe-area-inset-bottom)); padding-top:max(3rem,env(safe-area-inset-top)) }
+.home { text-align:center; width:min(100%,25rem) }
+.home h1 { max-width:16ch; margin:0 auto; font:500 clamp(1.95rem,8vw,2.4rem)/1.13 "Lora", Georgia, serif; letter-spacing:-.035em; text-wrap:balance }
+.house-mark { position:relative; width:clamp(8.25rem,37vw,10.5rem); margin:1.5rem auto 0 }
+.mark { display:block; width:100%; height:auto }
+nav { display:grid; width:min(100%,12.5rem); margin:2rem auto 0; gap:.55rem }
+.pill,button { display:grid; place-items:center; text-decoration:none; cursor:pointer }
+.pill {
+  position:relative;
+  isolation:isolate;
+  min-height:2.75rem;
+  padding:.45rem 1rem;
+  border-radius:999px;
+  background:#000;
+  color:var(--paper);
+  font:400 .95rem/1.25 var(--rounded);
+  font-synthesis:none;
+}
+.pill::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  border-radius:inherit;
+  background:url("textura-lila.webp") center/950px auto;
+  filter:grayscale(1) brightness(.76) contrast(6) brightness(.37);
+  pointer-events:none;
+}
+.pill:nth-child(even)::before { background-position:70% 35% }
+.pill:hover { background:#2d2924 }
+.pill:hover::before { opacity:.8 }
+button { border:1px solid var(--line); background:transparent; padding:.8rem .55rem; min-height:3rem; font:inherit; color:inherit }
+button:hover { background:var(--shade) }
+:focus-visible { outline:2px solid #644e35; outline-offset:4px }
+.replay { margin-top:1rem; border:0; font-size:.875rem }
+.founder {
+  display:grid;
+  justify-items:center;
+  align-content:center;
+  padding:clamp(2.5rem,8vw,3.5rem) 1.25rem;
+  background:
+    linear-gradient(#b7a4b66e,#b7a4b66e),
+    #b7a4b6 url("textura-lila.webp") center/cover;
+  color:#171218;
+  text-align:center;
+}
+.founder-label { margin:0 0 .85rem; font-size:.75rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase }
+.founder h2 { width:min(100%,12rem); margin:0 0 1.25rem }
+.founder-signature { display:block; width:100%; height:auto }
+.founder-portrait {
+  position:relative;
+  width:min(100%,clamp(13rem,68vw,16rem));
+  aspect-ratio:1;
+  border-radius:50%;
+  overflow:hidden;
+}
+.founder-portrait img {
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:180%;
+  max-width:none;
+  height:auto;
+  transform:translate(-51%, -41%);
+}
+.founder-bio { font-family:var(--rounded); font-weight:400; font-synthesis:none; max-width:34ch; margin-top:1.5rem; line-height:1.55; text-wrap:pretty }
+.founder-bio p { margin:0 }
+.founder-bio p + p { margin-top:.65rem }
+.founder-contact {
+  display:grid;
+  justify-items:center;
+  gap:.9rem;
+  width:min(100%,22rem);
+  margin-top:1.75rem;
+}
+.founder-contact p {
+  margin:0;
+  font:500 clamp(1.05rem,4.4vw,1.25rem)/1.35 "Lora", Georgia, serif;
+  text-wrap:balance;
+}
+.founder-contact .pill { width:min(100%,11.5rem) }
+.intro { position:fixed; z-index:3; inset:0; display:grid; place-items:center; background:var(--paper); perspective:900px }
+.intro[hidden] { display:none }
+.portal {
+  width:clamp(16rem,70vw,30rem);
+  aspect-ratio:1;
+  position:relative;
+  perspective:clamp(20rem,95vw,43rem);
+  perspective-origin:50.5% 49%;
+}
+.portal img { display:block; width:100%; height:auto }
+.frame { clip-path:polygon(50.3% 16.8%,84% 12%,87% 83%,48.5% 84%) }
+.door {
+  position:absolute;
+  inset:0;
+  transform-origin:50.5% 49%;
+  transform:rotateY(180deg) skewY(8deg);
+}
+.door::before,.door img { clip-path:polygon(16% 22%,51.5% 16.8%,50.8% 79.6%,17% 86.5%) }
+.door::before { content:""; position:absolute; inset:0; background:var(--paper) }
+.door img { position:relative }
+.play { pointer-events:none; animation:veil 2.75s linear both }
+.play .door { animation:open 1.8s .22s cubic-bezier(.45,.04,.24,1) both }
+@keyframes open {
+  from { transform:rotateY(180deg) skewY(8deg) }
+  to { transform:rotateY(0deg) skewY(0deg) }
+}
+@keyframes veil {
+  0%,78% { opacity:1 }
+  100% { opacity:0 }
+}
+@media (min-width: 640px) {
+  .stage { padding:4.75rem 2rem 2rem }
+  .home { width:min(100%,48rem) }
+  .home h1 { max-width:none; font-size:clamp(2.55rem,5.7vw,3.15rem) }
+  .house-mark { width:clamp(11rem,25vw,16.75rem); margin-top:2.45rem }
+  nav { width:min(100%,11.5rem); gap:.72rem }
+}
+@media(prefers-reduced-motion:reduce) { .intro,.replay { display:none } }
+</style>
+</head>
+<body>
+<main>
+<div class="stage">
+  <div class="home">
+    <h1>Aquí hay un lugar para ti</h1>
+    <div class="house-mark">
+      <img class="mark" src="logo-el-refugio.webp" alt="El Refugio" width="639" height="549">
+    </div>
+    <nav aria-label="Explora El Refugio">
+      <a class="pill" href="https://exploraelrefugio.carrd.co/">Comunidad</a>
+      <a class="pill" href="https://www.patreon.com/cw/elrefugiocreativo/collections">Clases</a>
+      <a class="pill" href="https://www.youtube.com/watch?v=zLqEnu7ugrc">Podcast</a>
+      <a class="pill" href="https://www.instagram.com/elrefugiocreativo/">Eventos</a>
+    </nav>
+  </div>
+  <button class="replay" type="button" hidden>Volver a abrir la puerta</button>
+</div>
+<section class="founder" aria-labelledby="founder-name">
+  <p class="founder-label" lang="en">Founder</p>
+  <h2 id="founder-name"><img class="founder-signature" src="firma-ana-teresa.webp" alt="Ana Teresa Barrios" width="1450" height="632" loading="lazy"></h2>
+  <div class="founder-portrait">
+    <img src="retrato-ana-teresa.webp" alt="Retrato de Ana Teresa Barrios" width="1201" height="1600" loading="lazy">
+  </div>
+  <div class="founder-bio">
+    <p>Ilustradora, productora y creadora visionaria de El Refugio.</p>
+    <p>Diseño experiencias de aprendizaje, inspiración y conexión para ayudarte a salir del bloqueo creativo y llevar tus ideas a la realidad.</p>
+  </div>
+  <div class="founder-contact">
+    <p>¿Eres una marca y te gustaría que trabajemos juntos?</p>
+    <a class="pill" href="mailto:hello@elrefugiocreativo.com">Contáctame aquí</a>
+  </div>
+</section>
+</main>
+<div class="intro" aria-hidden="true" hidden>
+  <div class="portal"><img class="frame" src="puerta.webp" alt="" width="661" height="661"><div class="door"><img src="puerta.webp" alt="" width="661" height="661"></div></div>
+</div>
+<script>
+const intro = document.querySelector('.intro');
+const replay = document.querySelector('.replay');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+function finishIntro() {
+  intro.hidden = true;
+  intro.classList.remove('play');
+}
+function openDoor() {
+  if (motion.matches || !intro.hidden || document.hidden) return;
+  intro.hidden = false;
+  intro.classList.add('play');
+}
+intro.addEventListener('animationend', event => {
+  if (event.target === intro) finishIntro();
+});
+motion.addEventListener('change', () => {
+  if (motion.matches) finishIntro();
+});
+replay.hidden = false;
+replay.addEventListener('click', openDoor);
+document.querySelector('nav').addEventListener('focusin', finishIntro);
+const doorArt = document.querySelector('.frame');
+if (doorArt.complete) openDoor();
+else doorArt.addEventListener('load', openDoor, {once:true});
+</script>
+</body>
+</html>

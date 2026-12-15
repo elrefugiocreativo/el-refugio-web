@@ -90,19 +90,22 @@ button:hover { background:var(--shade) }
 .founder-bio { font-family:var(--rounded); font-weight:400; font-synthesis:none; max-width:34ch; margin-top:1.5rem; line-height:1.55; text-wrap:pretty }
 .founder-bio p { margin:0 }
 .founder-bio p + p { margin-top:.65rem }
-.founder-contact {
+.brand-contact {
   display:grid;
   justify-items:center;
-  gap:.9rem;
-  width:min(100%,22rem);
-  margin-top:1.75rem;
+  gap:1.15rem;
+  padding:clamp(3.5rem,11vw,5.5rem) 1.5rem;
+  background:var(--paper);
+  text-align:center;
 }
-.founder-contact p {
+.brand-contact img { display:block; width:clamp(6rem,25vw,8rem); height:auto; margin-bottom:.35rem }
+.brand-contact h2 {
+  max-width:21rem;
   margin:0;
   font:500 clamp(1.05rem,4.4vw,1.25rem)/1.35 "Lora", Georgia, serif;
   text-wrap:balance;
 }
-.founder-contact .pill { width:min(100%,11.5rem) }
+.brand-contact .pill { width:min(100%,11.5rem) }
 .intro { position:fixed; z-index:3; inset:0; display:grid; place-items:center; background:var(--paper); perspective:900px }
 .intro[hidden] { display:none }
 .portal {
@@ -170,10 +173,11 @@ button:hover { background:var(--shade) }
     <p>Ilustradora, productora y creadora visionaria de El Refugio.</p>
     <p>Diseño experiencias de aprendizaje, inspiración y conexión para ayudarte a salir del bloqueo creativo y llevar tus ideas a la realidad.</p>
   </div>
-  <div class="founder-contact">
-    <p>¿Eres una marca y te gustaría que trabajemos juntos?</p>
-    <a class="pill" href="mailto:hello@elrefugiocreativo.com">Contáctame aquí</a>
-  </div>
+</section>
+<section class="brand-contact" aria-labelledby="brand-contact-title">
+  <img src="caja.webp" alt="" width="469" height="480" loading="lazy">
+  <h2 id="brand-contact-title">¿Eres una marca y te gustaría que trabajemos juntos?</h2>
+  <a class="pill" href="mailto:hello@elrefugiocreativo.com">Contáctame aquí</a>
 </section>
 </main>
 <div class="intro" aria-hidden="true" hidden>
